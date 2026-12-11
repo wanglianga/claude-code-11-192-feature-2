@@ -67,3 +67,22 @@ nav {
   flex-wrap: wrap;
   align-items: center;
 }
+
+.explain-entry {
+  margin: 0.1rem 0 0.9rem;
+}
+
+.explain-entry a {
+  display: inline-block;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #1f5fbf;
+  border-radius: 6px;
+  background: #eaf2ff;
+  color: #1f5fbf;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.explain-entry a:hover {
+  background: #d8e7ff;
+}

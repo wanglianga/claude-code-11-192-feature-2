@@ -1,0 +1,271 @@
+{
+  "at": "2026-12-11T01:04:09.016Z",
+  "checks": [
+    {
+      "name": "初始观众屏为黑屏（未公布）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "公布前：草稿秘密不出现在观众屏 DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "公布前：共享存储无已提交快照或旧草稿键",
+      "ok": true,
+      "detail": "committed=null"
+    },
+    {
+      "name": "P1 公布 A：观众屏像素为 FRAME 008 红/蓝且 rev=1",
+      "ok": true,
+      "detail": "应用内公布到显示 77 ms，Node 轮询 149 ms"
+    },
+    {
+      "name": "P1 公布延迟 ≤ 180 ms",
+      "ok": true,
+      "detail": "77 ms"
+    },
+    {
+      "name": "P1 公布瞬间指示序列为 0（不携带历史指示）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P1 裁判预览窗同帧解码为 8/8 红/蓝（两窗画面一致）",
+      "ok": true,
+      "detail": "{\"front\":{\"frame\":8,\"color\":\"red\"},\"side\":{\"frame\":8,\"color\":\"blue\"}}"
+    },
+    {
+      "name": "P1 20 次指示全部到达且像素落点正确（seq=1..20）",
+      "ok": true,
+      "detail": "audience seq=20 dropped=0"
+    },
+    {
+      "name": "P1 裁判窗与观众窗版本/指示一致（rev=1, seq=20）",
+      "ok": true,
+      "detail": "desk rev=1 seq=20 / audience rev=1 seq=20"
+    },
+    {
+      "name": "P1 每次指示“操作→显示”最长 ≤ 180 ms",
+      "ok": true,
+      "detail": "max=3 ms avg=1 ms；Node 轮询 max=92 ms；样本=20"
+    },
+    {
+      "name": "P1 裁判窗当前指示坐标与第 20 个目标一致",
+      "ok": true,
+      "detail": "{\"seq\":20,\"x\":0.94,\"y\":0.4831}"
+    },
+    {
+      "name": "P1 episode 恰好 1 条 publish + 20 条 marker",
+      "ok": true,
+      "detail": "frames=21 kinds=[\"explain/publish\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\",\"explain/marker\"]"
+    },
+    {
+      "name": "P1 每条 marker 都是轻量坐标（<1 KB 且不含 data:image）",
+      "ok": true,
+      "detail": "marker bytes min/max=102/105"
+    },
+    {
+      "name": "P1 窗口间总资料 ≤ 3× 一次完整公布体积",
+      "ok": true,
+      "detail": "total=355296 B publish=353215 B ratio=1.006（组文件 352768 B，对其 ratio=1.007）"
+    },
+    {
+      "name": "P1 注入钩子与应用自身字节计量一致",
+      "ok": true,
+      "detail": "app=355296 hook=355296"
+    },
+    {
+      "name": "P1 流量消息中不含任何草稿秘密",
+      "ok": true,
+      "detail": "note-secret / b-draft-secret 均未出现在跨窗消息"
+    },
+    {
+      "name": "P2 遮屏后观众画面全黑且 rev=2",
+      "ok": true,
+      "detail": "应用内遮屏到黑屏 17 ms，Node 66 ms"
+    },
+    {
+      "name": "P2 遮屏延迟 ≤ 180 ms",
+      "ok": true,
+      "detail": "17 ms"
+    },
+    {
+      "name": "P2 关闭后重开观众窗：立即黑屏且版本 rev=2（不画最近草稿）",
+      "ok": true,
+      "detail": "{\"mode\":\"black\",\"rev\":2,\"dropped\":0}"
+    },
+    {
+      "name": "P2 重开所依据的共享快照为 black/rev=2 且无草稿秘密",
+      "ok": true,
+      "detail": "{\"mode\":\"black\",\"rev\":2,\"at\":1796951046649}"
+    },
+    {
+      "name": "P3 交错公布 B：观众像素为 FRAME 032 红/蓝、rev=3",
+      "ok": true,
+      "detail": "应用内 100 ms / Node 156 ms"
+    },
+    {
+      "name": "P3 公布 B 延迟 ≤ 180 ms",
+      "ok": true,
+      "detail": "100 ms"
+    },
+    {
+      "name": "P3 新组指示序列从 0 开始，不补播 A 的 20 个指示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P3 两窗实际画面均为 32/32 红/蓝",
+      "ok": true,
+      "detail": "desk={\"front\":{\"frame\":32,\"color\":\"red\"},\"side\":{\"frame\":32,\"color\":\"blue\"}} audience={\"front\":{\"frame\":32,\"color\":\"red\"},\"side\":{\"frame\":32,\"color\":\"blue\"}}"
+    },
+    {
+      "name": "P3 B 组编辑过的结论在“公布”后才随消息发出并被观众屏应用（公布即授权）",
+      "ok": true,
+      "detail": "messageContainsSecret=true audienceConclusion=\"DRAFT-CONCLUSION-B-SECRET-9K4M 这是尚未公布的 B 组草稿结论\""
+    },
+    {
+      "name": "P3 永不公布的草稿备注始终不在观众屏 DOM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P3 B 组 5 次指示 seq=1..5 且归属 frame-032/rev=3",
+      "ok": true,
+      "detail": "seq=5 dropped=0"
+    },
+    {
+      "name": "P3 B 组指示延迟同样 ≤ 180 ms",
+      "ok": true,
+      "detail": "last5 max=3 ms"
+    },
+    {
+      "name": "P3 交错遮屏 B：观众全黑 rev=4 且延迟 ≤180 ms",
+      "ok": true,
+      "detail": "maskAppMs=5"
+    },
+    {
+      "name": "遮屏期间指示操作被拒绝且不跨窗传递",
+      "ok": true,
+      "detail": "move返回=null 消息帧数 7→7"
+    },
+    {
+      "name": "遮屏期间观众保持黑屏 rev=4",
+      "ok": true,
+      "detail": "{\"state\":\"black\",\"rev\":4,\"nonBlack\":0}"
+    },
+    {
+      "name": "重新公布 A 后指示归零且不补播旧 20 个指示（旧落点无指示点）",
+      "ok": true,
+      "detail": "seq=0 旧落点彩色像素=0"
+    },
+    {
+      "name": "收尾两窗版本一致：均为 black rev=6",
+      "ok": true,
+      "detail": "desk=black/rev6 audience=black/rev6"
+    },
+    {
+      "name": "全程：永不公布的草稿备注未进入任何窗口间消息",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全程：localStorage 无草稿备注秘密、无旧版 screen-draft 键",
+      "ok": true,
+      "detail": "keys=finish-explain:committed:v2"
+    },
+    {
+      "name": "验收过程无页面未捕获异常",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "latenciesMarker": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      3,
+      3,
+      2,
+      1,
+      1
+    ],
+    "nodeMoveMs": [
+      21,
+      12,
+      24,
+      15,
+      29,
+      20,
+      40,
+      21,
+      16,
+      25,
+      13,
+      35,
+      16,
+      12,
+      69,
+      92,
+      27,
+      71,
+      15,
+      26
+    ],
+    "phases": {
+      "publishA": {
+        "nodeMs": 149,
+        "appMs": 77
+      },
+      "marker20": {
+        "maxAppMs": 3,
+        "maxNodeMs": 92,
+        "avgAppMs": 1
+      },
+      "trafficA": {
+        "publishBytes": 353215,
+        "groupPayloadBytes": 352768,
+        "markerFrames": 20,
+        "markerMaxBytes": 105,
+        "totalBytes": 355296,
+        "ratioToPublish": 1.0059,
+        "ratioToGroupFile": 1.0072,
+        "appTxBytes": 355296,
+        "hookBytes": 355296
+      },
+      "maskA": {
+        "nodeMs": 66,
+        "appMs": 17
+      },
+      "publishB": {
+        "nodeMs": 156,
+        "appMs": 100
+      }
+    },
+    "finalStates": {
+      "desk": {
+        "mode": "black",
+        "rev": 6
+      },
+      "audience": {
+        "mode": "black",
+        "rev": 6
+      }
+    }
+  }
+}

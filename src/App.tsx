@@ -62,6 +62,11 @@ export default function App() {
   return (
     <main>
       <h1>轮滑赛终点录像双机位复核席</h1>
+      <p className="explain-entry">
+        <a href="screen/" target="_blank" rel="noreferrer">
+          打开终点冲线解释席（裁判公布 / 指示点 / 遮屏 · 观众屏双窗口）↗
+        </a>
+      </p>
       <nav aria-label="比赛核对点">
         {CHECKPOINTS.map((mark, i) => (
           <button

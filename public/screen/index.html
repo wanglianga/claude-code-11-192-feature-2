@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>终点冲线解释席 · 裁判控制台 / 观众屏</title>
+    <link rel="stylesheet" href="./screen.css" />
+  </head>
+  <body>
+    <!-- 裁判控制台（默认 /screen/）：草稿、公布、指示、遮屏都在本窗口完成。 -->
+    <div id="desk" class="desk-shell">
+      <header class="desk-head">
+        <h1>终点冲线解释席 · 裁判控制台</h1>
+        <div class="head-actions">
+          <a
+            id="open-audience"
+            class="btn btn-ghost"
+            href="?audience"
+            target="finish-audience"
+            rel="noopener"
+            >打开观众屏窗口（同一 Chromium 新窗口）</a
+          >
+          <a class="btn btn-ghost" href="../">← 返回复核席</a>
+        </div>
+      </header>
+
+      <section class="panel" aria-label="待公布组与草稿">
+        <h2>第一步 · 选择公布组、撰写结论（草稿只保留在本裁判窗口，不跨窗、不持久化）</h2>
+        <div id="group-list" class="group-list" role="radiogroup" aria-label="待公布组"></div>
+        <label class="field-label" for="conclusion-input">
+          本组公布结论（点击“公布本组”时冻结，随公布消息一次性发给观众屏）
+        </label>
+        <textarea id="conclusion-input" rows="2" spellcheck="false"></textarea>
+        <label class="field-label" for="draft-note">
+          裁判草稿备注（仅本窗口内存；永不公布、不写入共享存储、不进入窗口间消息）
+        </label>
+        <textarea
+          id="draft-note"
+          rows="2"
+          spellcheck="false"
+          placeholder="例如：待与侧机位再核对的疑点、临场补充说明……"
+        ></textarea>
+      </section>
+
+      <section class="panel" aria-label="公布指示遮屏操作">
+        <h2>第二步 · 公布 / 指示 / 遮屏</h2>
+        <div class="action-row">
+          <button id="publish" class="btn btn-primary" type="button">公布本组两张画面与结论</button>
+          <button id="black" class="btn btn-danger" type="button">遮屏（观众立即黑屏）</button>
+          <button id="point" class="btn" type="button">移动一次指示点</button>
+          <span id="commit-status" class="status-pill" data-state="black" role="status">
+            当前：未公布 · 黑屏
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <!-- 两个模式共用的唯一舞台画布：裁判窗是可交互预览，观众窗是全屏显示。 -->
+    <div id="stage-wrap" class="stage-wrap">
+      <canvas
+        id="stage"
+        width="1280"
+        height="720"
+        aria-label="解释画面舞台；在画面上移动或点击指针即可放置指示点"
+      ></canvas>
+      <div class="stage-hint">
+        在画面区域移动指针 = 实时移动指示点（每次只传坐标，不重发画面）；指示点只对当前已公布的那一组有效
+      </div>
+    </div>
+
+    <div id="desk-readout" class="desk-shell readout-panel">
+      <div class="readout">
+        <span>版本：<b id="rev-readout">rev=0</b></span>
+        <span>当前组：<b id="group-readout">—</b></span>
+        <span>指示：<b id="marker-readout">seq=0</b></span>
+        <span>跨窗发送：<b id="traffic-readout">0 B / 0 帧</b></span>
+        <span>指示到观众显示：<b id="latency-readout">—</b></span>
+        <output id="status" class="status-line" aria-live="polite">控制台就绪，等待选择并公布</output>
+      </div>
+      <h2 class="log-title">跨窗协议事件（本窗口计量，单位为 JSON UTF-8 字节）</h2>
+      <pre id="event-log" aria-label="跨窗事件日志"></pre>
+    </div>
+
+    <!-- 观众屏的机器可读状态钩子（视觉上隐藏，供验收/辅助技术读取版本与指示坐标）。 -->
+    <div
+      id="audience-meta"
+      class="sr-only"
+      data-mode=""
+      data-state="black"
+      data-rev="0"
+      data-group-id=""
+      data-marker-seq="0"
+      data-marker-x=""
+      data-marker-y=""
+      aria-hidden="true"
+    ></div>
+
+    <script type="module" src="./screen.js"></script>
+  </body>
+</html>
